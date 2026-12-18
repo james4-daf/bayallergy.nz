@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://bayallergy.co.nz/sitemap.xml
