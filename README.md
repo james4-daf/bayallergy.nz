@@ -1,7 +1,5 @@
-# Bay Allergy website
+# Bay Allergy: coming soon page
 
-Static single-page site for Bay Allergy, Tauranga. No build step: Vercel serves the files as they are (Framework Preset "Other").
+Holding page served on bayallergy.co.nz before launch. The full site lives on `main`.
 
-- `index.html`: the whole page (FAQ, steps and "why choose" content are arrays in the script at the bottom)
-- `mark.png`, `icons.png`, `favicon.png`, `og.jpg`: logo assets
-- `moira.jpg`: clinician photo
+To launch: in Vercel, Settings > Git > Production Branch, switch from `coming-soon` back to `main` and redeploy.
