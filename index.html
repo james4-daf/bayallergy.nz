@@ -59,6 +59,10 @@ header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 94
 .menu:hover{background:var(--tint)}
 .menu svg{width:28px;height:28px}
 .menu .x{display:none}.menu[aria-expanded=true] .x{display:block}.menu[aria-expanded=true] .h{display:none}
+.lang{display:inline-flex;border:1.5px solid var(--line);border-radius:99px;padding:3px;gap:2px;flex:none;background:var(--card)}
+.lang button{font:600 14px/1 "Source Sans 3",sans-serif;border:0;background:transparent;color:var(--soft);border-radius:99px;padding:0 12px;min-height:36px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--navy);color:#fff}
+.lang button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .drawer{display:none;flex-wrap:wrap;gap:4px 18px;padding:0 max(5vw,16px) 10px}
 .drawer.open{display:flex}
 .drawer a{padding:10px 2px;text-decoration:none;color:var(--soft)}
@@ -138,9 +142,9 @@ footer ul{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px}
 footer .legal{border-top:1px solid #ffffff26;margin-top:32px;padding-top:20px;display:block}
 footer .legal p{margin:0 0 6px}
 @media(max-width:1040px){.why{grid-template-columns:repeat(3,minmax(0,1fr))}.plans{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.plan.free{grid-column:1/-1}}
-@media(max-width:980px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.links{display:none}.menu{display:inline-flex;order:3}.nav .btn{margin-left:auto}}
+@media(max-width:980px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.links{display:none}.menu{display:inline-flex;order:3}.lang{margin-left:auto}}
 @media(max-width:760px){.hero .wrap,.team,.contact,.who{grid-template-columns:minmax(0,1fr)}.why{grid-template-columns:repeat(2,minmax(0,1fr))}footer .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}footer .wrap>div:first-child{grid-column:1/-1}.sos .wrap{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){body{font-size:16px}.steps,.why,.plans{grid-template-columns:minmax(0,1fr)}.person{grid-template-columns:96px minmax(0,1fr);gap:14px;padding:16px}.logo small{display:none}.logo img{width:48px}.logo b{font-size:19px}.nav{gap:10px}.nav .btn{padding:10px 16px;font-size:15px}.final{text-align:left}.final img{margin-left:0}}
+@media(max-width:600px){body{font-size:16px}.steps,.why,.plans{grid-template-columns:minmax(0,1fr)}.person{grid-template-columns:96px minmax(0,1fr);gap:14px;padding:16px}.logo small{display:none}.logo img{width:48px}.logo b{font-size:19px}.nav{gap:10px}.nav .btn{padding:10px 14px;font-size:15px}.lang button{padding:0 9px;font-size:13px}.logo b{font-size:17px}.logo img{width:40px}.final{text-align:left}.final img{margin-left:0}}
 </style>
 </head>
 <body>
@@ -149,25 +153,26 @@ footer .legal p{margin:0 0 6px}
   <nav class="nav" aria-label="Main">
     <a class="logo" href="#top" aria-label="Bay Allergy home">
       <img src="mark.png" alt="" width="80" height="28">
-      <span><b>Bay Allergy</b><small>Assessment, testing and care</small></span>
+      <span><b>Bay Allergy</b><small data-mi="Aromatawai, whakamātautau, tiaki">Assessment, testing and care</small></span>
     </a>
     <div class="links">
-      <a href="#how">How it works</a><a href="#who">Who we help</a><a href="#team">Our team</a><a href="#pricing">Services and pricing</a><a href="#faqs">FAQs</a><a href="#contact">Contact</a>
+      <a href="#how" data-mi="Te tukanga">How it works</a><a href="#who" data-mi="Ko wai mā ka āwhinatia">Who we help</a><a href="#team" data-mi="Tō mātou rōpū">Our team</a><a href="#pricing" data-mi="Ngā ratonga me ngā utu">Services and pricing</a><a href="#faqs" data-mi="Ngā pātai auau">FAQs</a><a href="#contact" data-mi="Whakapā mai">Contact</a>
     </div>
     <button class="menu" id="menuBtn" type="button" aria-expanded="false" aria-controls="drawer" aria-label="Menu"><svg viewBox="0 0 28 28" aria-hidden="true"><g class="h" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M4 7h20M4 14h20M4 21h20"/></g><g class="x" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l16 16M22 6L6 22"/></g></svg></button>
-    <a class="btn go" href="#start">Get started</a>
+    <div class="lang" role="group" aria-label="Language / Reo"><button type="button" data-l="en" aria-pressed="true" lang="en">EN</button><button type="button" data-l="mi" aria-pressed="false" lang="mi">Māori</button></div>
+    <a class="btn go" href="#start" data-mi="Tīmata">Get started</a>
   </nav>
-  <div class="drawer" id="drawer"><a href="#how">How it works</a><a href="#who">Who we help</a><a href="#team">Our team</a><a href="#pricing">Services and pricing</a><a href="#faqs">FAQs</a><a href="#contact">Contact</a></div>
+  <div class="drawer" id="drawer"><a href="#how" data-mi="Te tukanga">How it works</a><a href="#who" data-mi="Ko wai mā ka āwhinatia">Who we help</a><a href="#team" data-mi="Tō mātou rōpū">Our team</a><a href="#pricing" data-mi="Ngā ratonga me ngā utu">Services and pricing</a><a href="#faqs" data-mi="Ngā pātai auau">FAQs</a><a href="#contact" data-mi="Whakapā mai">Contact</a></div>
 </header>
 
 <main id="top">
 <section class="band hero" aria-labelledby="h1">
   <div class="wrap">
     <div>
-      <h1 id="h1">Understand your allergies. Live with confidence.</h1>
-      <p class="sub">GP-led allergy assessment, targeted testing and personalised care in the Bay of Plenty.</p>
-      <p class="lead">Our GP and experienced allergy nurse work together to help you understand your symptoms, identify potential allergic triggers and develop a management plan tailored to you.</p>
-      <div class="acts"><a class="btn go" href="#start">Get started</a><a class="btn line" href="#how">How it works</a></div>
+      <h1 id="h1" data-mi="Kia mārama ki ōu mate pāwera. Kia māia te noho.">Understand your allergies. Live with confidence.</h1>
+      <p class="sub" data-mi="Aromatawai mate pāwera e arahina ana e te rata whānau, whakamātautau hāngai, me te tiaki e hāngai ana ki a koe, i Te Moana-a-Toi.">GP-led allergy assessment, targeted testing and personalised care in the Bay of Plenty.</p>
+      <p class="lead" data-mi="Ka mahi tahi tō mātou rata whānau me tō mātou tapuhi mate pāwera mātanga ki te āwhina i a koe kia mārama ki ōu tohumate, kia kitea ngā take pea o te mate pāwera, ā, kia whakaritea he mahere whakahaere e hāngai ana ki a koe.">Our GP and experienced allergy nurse work together to help you understand your symptoms, identify potential allergic triggers and develop a management plan tailored to you.</p>
+      <div class="acts"><a class="btn go" href="#start" data-mi="Tīmata">Get started</a><a class="btn line" href="#how" data-mi="Te tukanga">How it works</a></div>
     </div>
     <ul class="checks" id="checks"></ul>
   </div>
@@ -191,8 +196,8 @@ footer .legal p{margin:0 0 6px}
 
 <section class="band tint" id="how" aria-labelledby="how-h">
   <div class="wrap">
-    <h2 id="how-h">How it works</h2>
-    <p class="lead">Four simple steps to make sure Bay Allergy is right for you.</p>
+    <h2 id="how-h" data-mi="Te tukanga">How it works</h2>
+    <p class="lead" data-mi="E whā ngā hipanga māmā hei whakarite he tika a Bay Allergy mōu.">Four simple steps to make sure Bay Allergy is right for you.</p>
     <div class="steps" id="steps"></div>
   </div>
 </section>
@@ -200,53 +205,53 @@ footer .legal p{margin:0 0 6px}
 <section class="band" id="who" aria-labelledby="who-h">
   <div class="wrap who">
     <div>
-      <h2 id="who-h">Who we can help</h2>
+      <h2 id="who-h" data-mi="Ko wai mā ka āwhinatia e mātou">Who we can help</h2>
       <img class="icons" src="icons.png" alt="Bay Allergy icons for food, nuts, pollen and dust mites" width="300" height="78">
-      <p class="lead">Bay Allergy provides focused allergy assessments for adults and children aged 2 years and over.</p>
-      <p style="color:var(--soft)">Not all symptoms are caused by allergies, and not everyone needs allergy testing. Our initial screening process helps identify whether Bay Allergy is the right service for you.</p>
-      <p style="color:var(--soft)">Where more complex or specialist care is required, we will advise you on the appropriate next steps.</p>
+      <p class="lead" data-mi="He aromatawai mate pāwera hāngai tā Bay Allergy mō ngā pakeke me ngā tamariki e 2 tau te pakeke, neke atu.">Bay Allergy provides focused allergy assessments for adults and children aged 2 years and over.</p>
+      <p style="color:var(--soft)" data-mi="Ehara i te mea nā te mate pāwera ngā tohumate katoa, ā, kāore te katoa e hiahia ana ki te whakamātautau mate pāwera. Mā tā mātou tukanga tātari tuatahi e kitea ai mēnā ko Bay Allergy te ratonga tika mōu.">Not all symptoms are caused by allergies, and not everyone needs allergy testing. Our initial screening process helps identify whether Bay Allergy is the right service for you.</p>
+      <p style="color:var(--soft)" data-mi="Ina hiahiatia he tiaki uaua ake, he tiaki mātanga rānei, ka tohutohu atu mātou i ngā hipanga e tika ana.">Where more complex or specialist care is required, we will advise you on the appropriate next steps.</p>
     </div>
     <div class="cards">
-      <div class="card"><h3>Suspected food allergy</h3><p>Have you or your child experienced symptoms such as hives, swelling or vomiting after eating a particular food? We can help assess whether an allergic reaction may have occurred and whether further testing is appropriate.</p></div>
-      <div class="card"><h3>Existing food allergies</h3><p>If you have a previously diagnosed food allergy and would like further assessment or advice about managing it, our team may be able to help.</p></div>
-      <div class="card"><h3>Uncertainty about food allergies</h3><p>If you are avoiding certain foods because of a suspected allergy, we can help determine whether further investigation is appropriate and provide guidance on the next steps.</p></div>
+      <div class="card"><h3 data-mi="Mate pāwera kai e whakapaetia ana">Suspected food allergy</h3><p data-mi="Kua pā atu rānei ki a koe, ki tō tamaiti rānei, ētahi tohumate pērā i te pukupuku kiri, te pupuhi, te ruaki rānei i muri i te kai i tētahi kai? Ka āwhina mātou ki te aromatawai mēnā i puta he urupare mate pāwera, ā, mēnā e tika ana kia whakamātautau anō.">Have you or your child experienced symptoms such as hives, swelling or vomiting after eating a particular food? We can help assess whether an allergic reaction may have occurred and whether further testing is appropriate.</p></div>
+      <div class="card"><h3 data-mi="Ngā mate pāwera kai kua mōhiotia">Existing food allergies</h3><p data-mi="Mēnā kua whakatauria kētia he mate pāwera kai mōu, ā, e hiahia ana koe ki tētahi aromatawai anō, ki ētahi tohutohu rānei mō te whakahaere, tērā pea ka taea e tō mātou rōpū te āwhina.">If you have a previously diagnosed food allergy and would like further assessment or advice about managing it, our team may be able to help.</p></div>
+      <div class="card"><h3 data-mi="Te rangirua mō ngā mate pāwera kai">Uncertainty about food allergies</h3><p data-mi="Mēnā kei te karo koe i ētahi kai nā te mate pāwera e whakapaetia ana, ka āwhina mātou ki te whakatau mēnā e tika ana kia tirotirohia anō, ā, ka hoatu he aratohu mō ngā hipanga e whai ake ana.">If you are avoiding certain foods because of a suspected allergy, we can help determine whether further investigation is appropriate and provide guidance on the next steps.</p></div>
     </div>
   </div>
 </section>
 
 <section class="band tint" id="why" aria-labelledby="why-h">
   <div class="wrap">
-    <h2 id="why-h">Why choose Bay Allergy?</h2>
+    <h2 id="why-h" data-mi="He aha i kōwhiri ai i a Bay Allergy?">Why choose Bay Allergy?</h2>
     <div class="why" id="whyList"></div>
   </div>
 </section>
 
 <section class="band" id="team" aria-labelledby="tm-h">
   <div class="wrap">
-    <h2 id="tm-h">Meet our clinical team</h2>
-    <p class="lead">Our GP and experienced allergy nurse work together to provide personalised, evidence-based allergy care.</p>
+    <h2 id="tm-h" data-mi="Tō mātou rōpū haumanu">Meet our clinical team</h2>
+    <p class="lead" data-mi="Ka mahi tahi tō mātou rata whānau me tō mātou tapuhi mate pāwera mātanga ki te tuku tiaki mate pāwera e hāngai ana ki a koe, e ai ki ngā taunakitanga.">Our GP and experienced allergy nurse work together to provide personalised, evidence-based allergy care.</p>
     <div class="team">
       <article class="person">
-        <div class="photo" aria-hidden="true"><svg viewBox="0 0 100 125" aria-hidden="true"><circle cx="50" cy="48" r="20" fill="#9fd3d8"/><path d="M14 125c3-30 18-44 36-44s33 14 36 44z" fill="#9fd3d8"/></svg></div>
+        <div class="photo"><img src="daniel.jpg" alt="Dr Daniel Herbert" width="480" height="600" style="width:100%;height:100%;object-fit:cover"></div>
         <div>
           <h3>Dr Daniel Herbert</h3>
-          <p class="role">General Practitioner &amp; Clinical Lead</p>
+          <p class="role" data-mi="Rata Whānau me te Kaiarahi Haumanu">General Practitioner &amp; Clinical Lead</p>
           <p class="qual">FRNZCGP, MRCGP</p>
-          <p>Originally from Wales, Dr Daniel Herbert completed his medical training in the UK, gaining experience across a range of specialties within the NHS, including paediatrics, before qualifying as a General Practitioner. He relocated to New Zealand in 2024 and is a Fellow of the Royal New Zealand College of General Practitioners.</p>
-          <p>Through his work in general practice, Daniel has developed a particular interest in allergy medicine and recognises the challenges patients and families face in accessing timely allergy assessment, testing and advice.</p>
-          <p>This inspired him to co-found Bay Allergy, bringing together the complementary skills of a GP and experienced allergy nurse to provide accessible, evidence-based allergy care across the Bay of Plenty.</p>
-          <p>Daniel is passionate about helping patients better understand their symptoms through thorough clinical assessment, appropriate diagnostic testing and practical, personalised management plans. He believes that good allergy care extends beyond testing alone, empowering patients and families to make informed decisions about their health and live with greater confidence.</p>
+          <p data-mi="Nō Wēra a Tākuta Daniel Herbert. I oti tana whakangungu rongoā i te Kīngitanga Kotahi, ā, i whiwhi wheako ia i ngā momo mātanga maha i roto i te NHS, tae atu ki te hauora tamariki, i mua i tōna tūnga hei Rata Whānau. I hūnuku mai ia ki Aotearoa i te tau 2024, ā, he Fellow ia nō te Royal New Zealand College of General Practitioners.">Originally from Wales, Dr Daniel Herbert completed his medical training in the UK, gaining experience across a range of specialties within the NHS, including paediatrics, before qualifying as a General Practitioner. He relocated to New Zealand in 2024 and is a Fellow of the Royal New Zealand College of General Practitioners.</p>
+          <p data-mi="Nā tana mahi hei rata whānau, kua tupu tōna aronga ki te rongoā mate pāwera, ā, e mōhio ana ia ki ngā wero e pā ana ki ngā tūroro me ngā whānau ki te whiwhi aromatawai, whakamātautau me ngā tohutohu mate pāwera i te wā tika.">Through his work in general practice, Daniel has developed a particular interest in allergy medicine and recognises the challenges patients and families face in accessing timely allergy assessment, testing and advice.</p>
+          <p data-mi="Nā tēnei i whakaohooho ia ki te whakatū tahi i a Bay Allergy, e whakakotahi ana i ngā pūkenga o te rata whānau me te tapuhi mate pāwera mātanga, hei tuku tiaki mate pāwera ngāwari te whai, e ai ki ngā taunakitanga, puta noa i Te Moana-a-Toi.">This inspired him to co-found Bay Allergy, bringing together the complementary skills of a GP and experienced allergy nurse to provide accessible, evidence-based allergy care across the Bay of Plenty.</p>
+          <p data-mi="E ngākaunui ana a Daniel ki te āwhina i ngā tūroro kia mārama ake ki ō rātou tohumate mā te aromatawai haumanu hōhonu, ngā whakamātautau tika, me ngā mahere whakahaere whaihua e hāngai ana ki a rātou. E whakapono ana ia he nui atu te tiaki mate pāwera pai i te whakamātautau anake: he whakamana i ngā tūroro me ngā whānau ki te whakatau i runga i te mōhio mō tō rātou hauora, kia māia ake ai te noho.">Daniel is passionate about helping patients better understand their symptoms through thorough clinical assessment, appropriate diagnostic testing and practical, personalised management plans. He believes that good allergy care extends beyond testing alone, empowering patients and families to make informed decisions about their health and live with greater confidence.</p>
         </div>
       </article>
       <article class="person">
-        <div class="photo"><img src="moira.jpg" alt="Moira Yates, Lead Allergy Nurse, smiling while carrying out skin prick testing" width="440" height="550" style="width:100%;height:100%;object-fit:cover"></div>
+        <div class="photo"><img src="moira.jpg" alt="Moira Yates" width="480" height="600" style="width:100%;height:100%;object-fit:cover"></div>
         <div>
           <h3>Moira Yates</h3>
-          <p class="role">Registered Nurse &amp; Allergy Nursing Lead</p>
-          <p style="margin-top:12px">With over 10 years of nursing experience, Moira began her allergy nursing career in the UK before moving to Tauranga, where she has spent the past six and a half years developing her expertise in allergy care.</p>
-          <p>As Lead Allergy Nurse at Tauranga Hospital, she has gained extensive experience in skin prick testing, supervised food challenges, allergy assessment and providing evidence-based advice and education to patients and their families.</p>
-          <p>Through her work in the public health system, she has witnessed first-hand the challenges of accessing timely allergy services. This inspired her to co-found Bay Allergy, with the aim of making high-quality allergy assessment, testing and care more accessible to children and adults across the Bay of Plenty.</p>
-          <p>She is passionate about helping patients and families better understand their allergies, providing practical advice and supporting them to manage their allergies with confidence. Her approach combines clinical experience with compassionate, personalised care.</p>
+          <p class="role" data-mi="Tapuhi Rēhita me te Kaiarahi Tapuhi Mate Pāwera">Registered Nurse &amp; Allergy Nursing Lead</p>
+          <p style="margin-top:12px" data-mi="Neke atu i te 10 tau te wheako tapuhi o Moira. I tīmata tana mahi tapuhi mate pāwera i te Kīngitanga Kotahi, kātahi ka hūnuku mai ki Tauranga, ā, kua ono tau me te hāwhe ia e whakapakari ana i ōna pūkenga tiaki mate pāwera.">With over 10 years of nursing experience, Moira began her allergy nursing career in the UK before moving to Tauranga, where she has spent the past six and a half years developing her expertise in allergy care.</p>
+          <p data-mi="Hei Kaiarahi Tapuhi Mate Pāwera i te Hōhipera o Tauranga, kua nui tōna wheako ki te whakamātautau werohanga kiri, ki ngā whakamātautau kai e tirohia ana e te kaimahi hauora, ki te aromatawai mate pāwera, ki te tuku tohutohu me te mātauranga e ai ki ngā taunakitanga ki ngā tūroro me ō rātou whānau.">As Lead Allergy Nurse at Tauranga Hospital, she has gained extensive experience in skin prick testing, supervised food challenges, allergy assessment and providing evidence-based advice and education to patients and their families.</p>
+          <p data-mi="Nā tana mahi i te pūnaha hauora tūmatanui, kua kite ia i ngā wero o te whiwhi ratonga mate pāwera i te wā tika. Nā tēnei i whakaohooho ia ki te whakatū tahi i a Bay Allergy, kia ngāwari ake ai te whiwhi aromatawai, whakamātautau me te tiaki mate pāwera kounga teitei mō ngā tamariki me ngā pakeke puta noa i Te Moana-a-Toi.">Through her work in the public health system, she has witnessed first-hand the challenges of accessing timely allergy services. This inspired her to co-found Bay Allergy, with the aim of making high-quality allergy assessment, testing and care more accessible to children and adults across the Bay of Plenty.</p>
+          <p data-mi="E ngākaunui ana ia ki te āwhina i ngā tūroro me ngā whānau kia mārama ake ki ō rātou mate pāwera, ki te tuku tohutohu whaihua, ki te tautoko hoki i a rātou kia māia te whakahaere i ō rātou mate pāwera. Ko tana huarahi, he whakakotahi i te wheako haumanu me te tiaki aroha e hāngai ana ki ia tangata.">She is passionate about helping patients and families better understand their allergies, providing practical advice and supporting them to manage their allergies with confidence. Her approach combines clinical experience with compassionate, personalised care.</p>
         </div>
       </article>
     </div>
@@ -255,21 +260,21 @@ footer .legal p{margin:0 0 6px}
 
 <section class="band tint" id="pricing" aria-labelledby="pr-h">
   <div class="wrap">
-    <h2 id="pr-h">Services and pricing</h2>
-    <p class="lead">We believe in clear, transparent pricing. Our initial screening questionnaire is free, and you will be advised of the expected cost of your appointment before booking.</p>
+    <h2 id="pr-h" data-mi="Ngā ratonga me ngā utu">Services and pricing</h2>
+    <p class="lead" data-mi="E whakapono ana mātou ki ngā utu mārama, pūataata. He utu kore tā mātou rārangi pātai tātari tuatahi, ā, ka whakamōhiotia koe ki te utu e tūmanakohia ana mō tō wā i mua i te tāpui.">We believe in clear, transparent pricing. Our initial screening questionnaire is free, and you will be advised of the expected cost of your appointment before booking.</p>
     <div class="plans">
-      <div class="plan free"><h3>Initial online screening</h3><div class="amt">Free</div><p class="for" style="margin:0">Complete our online questionnaire for an initial review of your suitability for our service.</p></div>
-      <div class="plan"><h3>Allergy assessment</h3><div class="amt">$275</div><p class="for">For patients who do not require skin prick testing</p><ul><li>GP consultation and allergy assessment</li><li>Review of relevant previous investigations</li><li>Personalised management advice</li><li>Written management plan</li></ul></div>
-      <div class="plan main"><h3>Allergy assessment and skin prick testing</h3><div class="amt">$450</div><p class="for">Comprehensive assessment and targeted allergy testing</p><ul><li>GP consultation and allergy assessment</li><li>Clinically indicated skin prick testing</li><li>Medical interpretation of results</li><li>Personalised written management plan</li><li>Summary for your usual GP, with your consent</li></ul></div>
+      <div class="plan free"><h3 data-mi="Tātari tuatahi ā-ipurangi">Initial online screening</h3><div class="amt" data-mi="Utu kore">Free</div><p class="for" style="margin:0" data-mi="Whakaotia tā mātou rārangi pātai ā-ipurangi kia arotakehia mēnā e tika ana tā mātou ratonga mōu.">Complete our online questionnaire for an initial review of your suitability for our service.</p></div>
+      <div class="plan"><h3 data-mi="Aromatawai mate pāwera">Allergy assessment</h3><div class="amt">$275</div><p class="for" data-mi="Mō ngā tūroro kāore e hiahia ana ki te whakamātautau werohanga kiri">For patients who do not require skin prick testing</p><ul><li data-mi="Hui me te rata whānau me te aromatawai mate pāwera">GP consultation and allergy assessment</li><li data-mi="Arotake i ngā whakamātautau o mua e hāngai ana">Review of relevant previous investigations</li><li data-mi="Tohutohu whakahaere e hāngai ana ki a koe">Personalised management advice</li><li data-mi="Mahere whakahaere tuhituhi">Written management plan</li></ul></div>
+      <div class="plan main"><h3 data-mi="Aromatawai mate pāwera me te whakamātautau werohanga kiri">Allergy assessment and skin prick testing</h3><div class="amt">$450</div><p class="for" data-mi="He aromatawai whānui me te whakamātautau mate pāwera hāngai">Comprehensive assessment and targeted allergy testing</p><ul><li data-mi="Hui me te rata whānau me te aromatawai mate pāwera">GP consultation and allergy assessment</li><li data-mi="Whakamātautau werohanga kiri ina tika ā-haumanu">Clinically indicated skin prick testing</li><li data-mi="Whakamāramatanga ā-rongoā o ō hua">Medical interpretation of results</li><li data-mi="Mahere whakahaere tuhituhi e hāngai ana ki a koe">Personalised written management plan</li><li data-mi="He whakarāpopototanga mō tō rata whānau, mā tō whakaae">Summary for your usual GP, with your consent</li></ul></div>
     </div>
-    <p class="note">Allergy testing is only performed when clinically appropriate. Additional investigations, if required, will be discussed with you before proceeding.</p>
-    <p class="note"><span>Provisional prices in NZD. Final fees and GST treatment to be confirmed before launch.</span></p>
+    <p class="note" data-mi="Ka mahia anake te whakamātautau mate pāwera ina tika ā-haumanu. Mēnā e hiahiatia ana ētahi atu whakamātautau, ka kōrerotia ki a koe i mua i te haere whakamua.">Allergy testing is only performed when clinically appropriate. Additional investigations, if required, will be discussed with you before proceeding.</p>
+    <p class="note"><span data-mi="He utu taupua ēnei, he tāra NZ. Ka whakaūngia ngā utu whakamutunga me te GST i mua i te whakarewatanga.">Provisional prices in NZD. Final fees and GST treatment to be confirmed before launch.</span></p>
   </div>
 </section>
 
 <section class="band" id="faqs" aria-labelledby="fq-h">
   <div class="wrap faq">
-    <h2 id="fq-h">Frequently asked questions</h2>
+    <h2 id="fq-h" data-mi="Ngā pātai auau">Frequently asked questions</h2>
     <div id="faqList"></div>
   </div>
 </section>
@@ -278,10 +283,10 @@ footer .legal p{margin:0 0 6px}
   <div class="wrap">
     <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#f0b01a"/><path d="M32 16v22" stroke="#01203c" stroke-width="6" stroke-linecap="round"/><circle cx="32" cy="48" r="4" fill="#01203c"/></svg>
     <div>
-      <h2 id="sos-h">Experiencing a severe allergic reaction?</h2>
-      <p>Bay Allergy is not an emergency service, and our online questionnaire is not monitored continuously.</p>
-      <p>If you are experiencing difficulty breathing, throat or tongue swelling, persistent dizziness or collapse following a suspected allergic reaction, <strong>use your adrenaline injector immediately if available and call 111.</strong></p>
-      <p style="margin:0">Lie flat and do not stand or walk. If breathing is difficult, sit with your legs outstretched.</p>
+      <h2 id="sos-h" data-mi="Kei te pā mai he urupare mate pāwera taumaha?">Experiencing a severe allergic reaction?</h2>
+      <p data-mi="Ehara a Bay Allergy i te ratonga ohotata, ā, kāore tā mātou rārangi pātai ā-ipurangi e aroturukitia ana i ngā wā katoa.">Bay Allergy is not an emergency service, and our online questionnaire is not monitored continuously.</p>
+      <p data-mi="Mēnā he uaua te whakangā, e pupuhi ana te korokoro, te arero rānei, e haere tonu ana te āmiomio, kua hinga rānei koe i muri i tētahi urupare mate pāwera e whakapaetia ana, &lt;strong&gt;whakamahia tō rongoā wero adrenaline i taua wā tonu mēnā kei a koe, ā, waea atu ki te 111.&lt;/strong&gt;">If you are experiencing difficulty breathing, throat or tongue swelling, persistent dizziness or collapse following a suspected allergic reaction, <strong>use your adrenaline injector immediately if available and call 111.</strong></p>
+      <p style="margin:0" data-mi="Takoto papatahi, kaua e tū, kaua e hīkoi. Mēnā he uaua te whakangā, noho ki raro me ō waewae e toro ana ki mua.">Lie flat and do not stand or walk. If breathing is difficult, sit with your legs outstretched.</p>
     </div>
   </div>
 </section>
@@ -289,15 +294,15 @@ footer .legal p{margin:0 0 6px}
 <section class="band" id="contact" aria-labelledby="ct-h">
   <div class="wrap contact">
     <div>
-      <h2 id="ct-h">Contact and location</h2>
-      <p class="lead">Bay Allergy is based in Tauranga, providing private allergy assessment and testing for patients across the Bay of Plenty.</p>
-      <p>The easiest way to access our service is to complete our free online screening questionnaire. For general enquiries, please contact us by email.</p>
+      <h2 id="ct-h" data-mi="Whakapā mai, ā, kei hea mātou">Contact and location</h2>
+      <p class="lead" data-mi="Kei Tauranga a Bay Allergy, e tuku ana i te aromatawai me te whakamātautau mate pāwera tūmataiti mō ngā tūroro puta noa i Te Moana-a-Toi.">Bay Allergy is based in Tauranga, providing private allergy assessment and testing for patients across the Bay of Plenty.</p>
+      <p data-mi="Ko te huarahi māmā rawa ki tā mātou ratonga, ko te whakaoti i tā mātou rārangi pātai tātari ā-ipurangi, utu kore. Mō ētahi atu pātai, tukuna mai he īmēra.">The easiest way to access our service is to complete our free online screening questionnaire. For general enquiries, please contact us by email.</p>
       <dl class="dl">
-        <dt>Email</dt><dd><a href="mailto:hello@bayallergy.co.nz">hello@bayallergy.co.nz</a></dd>
-        <dt>Location</dt><dd>Tauranga, Bay of Plenty</dd>
-        <dt>Clinic hours</dt><dd>By appointment</dd>
+        <dt data-mi="Īmēra">Email</dt><dd><a href="mailto:hello@bayallergy.co.nz">hello@bayallergy.co.nz</a></dd>
+        <dt data-mi="Wāhi">Location</dt><dd data-mi="Tauranga, Te Moana-a-Toi">Tauranga, Bay of Plenty</dd>
+        <dt data-mi="Ngā hāora">Clinic hours</dt><dd data-mi="Mā te tāpui anake">By appointment</dd>
       </dl>
-      <p style="margin-top:24px"><a class="btn go" href="#start">Get started</a></p>
+      <p style="margin-top:24px"><a class="btn go" href="#start" data-mi="Tīmata">Get started</a></p>
     </div>
     <div class="map" role="img" aria-label="Map of Tauranga and Mount Maunganui">
       <svg viewBox="0 0 600 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
@@ -316,10 +321,10 @@ footer .legal p{margin:0 0 6px}
 <section class="band tint final" id="start" aria-labelledby="st-h">
   <div class="wrap">
     <img src="mark.png" alt="" width="220" height="76">
-    <h2 id="st-h">Take the first step towards understanding your allergies.</h2>
-    <p class="lead" style="margin-inline:auto">Complete our free online questionnaire and our clinical team will help determine the most appropriate next steps.</p>
-    <p style="margin-top:22px"><a class="btn go" href="https://docs.google.com/forms/d/e/1FAIpQLSckb-5bm2aP2OeLoKrFuSeVIdXXSlsOHSM0Djz83kIZGLYedg/viewform" target="_blank" rel="noopener">Start your free questionnaire</a></p>
-    <p class="small">No referral required. No obligation to book.</p>
+    <h2 id="st-h" data-mi="Tīmataria te hīkoi ki te mārama ki ōu mate pāwera.">Take the first step towards understanding your allergies.</h2>
+    <p class="lead" style="margin-inline:auto" data-mi="Whakaotia tā mātou rārangi pātai ā-ipurangi, utu kore, ā, mā tō mātou rōpū haumanu e āwhina te whakatau i ngā hipanga tika e whai ake ana.">Complete our free online questionnaire and our clinical team will help determine the most appropriate next steps.</p>
+    <p style="margin-top:22px"><a class="btn go" href="https://docs.google.com/forms/d/e/1FAIpQLSckb-5bm2aP2OeLoKrFuSeVIdXXSlsOHSM0Djz83kIZGLYedg/viewform" target="_blank" rel="noopener" data-mi="Tīmataria tō rārangi pātai utu kore">Start your free questionnaire</a></p>
+    <p class="small" data-mi="Kāore e hiahiatia he tuku mai. Kāore he herenga kia tāpui.">No referral required. No obligation to book.</p>
   </div>
 </section>
 </main>
@@ -328,17 +333,17 @@ footer .legal p{margin:0 0 6px}
   <div class="wrap">
     <div>
       <div class="fname">Bay Allergy</div>
-      <p class="ftag">Allergy assessment, testing and care.</p>
-      <p style="max-width:40ch">Private GP-led allergy assessment and testing in Tauranga, New Zealand.</p>
+      <p class="ftag" data-mi="Aromatawai, whakamātautau, tiaki.">Allergy assessment, testing and care.</p>
+      <p style="max-width:40ch" data-mi="Aromatawai me te whakamātautau mate pāwera tūmataiti e arahina ana e te rata whānau, i Tauranga, Aotearoa.">Private GP-led allergy assessment and testing in Tauranga, New Zealand.</p>
     </div>
-    <div><strong>Explore</strong><ul><li><a href="#how">How it works</a></li><li><a href="#team">Our team</a></li><li><a href="#pricing">Services and pricing</a></li><li><a href="#faqs">FAQs</a></li><li><a href="#contact">Contact</a></li></ul></div>
-    <div><strong>Get in touch</strong><ul><li><a href="mailto:hello@bayallergy.co.nz">hello@bayallergy.co.nz</a></li><li><a href="#start">Get started</a></li></ul></div>
-    <div><strong>Patient information</strong><ul><li>Privacy policy</li><li>Terms and conditions</li><li>Cancellation and refund policy</li><li>Feedback and complaints</li></ul></div>
+    <div><strong data-mi="Tūhura">Explore</strong><ul><li><a href="#how" data-mi="Te tukanga">How it works</a></li><li><a href="#team" data-mi="Tō mātou rōpū">Our team</a></li><li><a href="#pricing" data-mi="Ngā ratonga me ngā utu">Services and pricing</a></li><li><a href="#faqs" data-mi="Ngā pātai auau">FAQs</a></li><li><a href="#contact" data-mi="Whakapā mai">Contact</a></li></ul></div>
+    <div><strong data-mi="Whakapā mai">Get in touch</strong><ul><li><a href="mailto:hello@bayallergy.co.nz">hello@bayallergy.co.nz</a></li><li><a href="#start" data-mi="Tīmata">Get started</a></li></ul></div>
+    <div><strong data-mi="Mōhiohio mō te tūroro">Patient information</strong><ul><li data-mi="Kaupapa here tūmataitinga">Privacy policy</li><li data-mi="Ngā tikanga">Terms and conditions</li><li data-mi="Kaupapa here whakakore me te whakahoki moni">Cancellation and refund policy</li><li data-mi="Urupare me ngā amuamu">Feedback and complaints</li></ul></div>
   </div>
   <div class="wrap legal">
-    <p>Information provided on this website is general in nature and is not a substitute for individual medical advice.</p>
-    <p>Bay Allergy is not an emergency service. In an emergency, call 111.</p>
-    <p>© Bay Allergy. All rights reserved.</p>
+    <p data-mi="He whānui noa ngā mōhiohio kei tēnei paetukutuku, ā, ehara i te whakakapi mō ngā tohutohu hauora motuhake mōu.">Information provided on this website is general in nature and is not a substitute for individual medical advice.</p>
+    <p data-mi="Ehara a Bay Allergy i te ratonga ohotata. Ki te ohotata, waea atu ki te 111.">Bay Allergy is not an emergency service. In an emergency, call 111.</p>
+    <p data-mi="© Bay Allergy. Kei a mātou ngā mana katoa.">© Bay Allergy. All rights reserved.</p>
   </div>
 </footer>
 
@@ -346,7 +351,7 @@ footer .legal p{margin:0 0 6px}
 {
   const tick='<svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#d9f1f3"/><path d="M5.5 10.5l3 3 6-6.5" stroke="#0270ad" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>';
   const checks=['No GP referral required','Adults and children aged 2 years and over','Free initial screening questionnaire','Targeted allergy testing where clinically appropriate','Clear, transparent pricing'];
-  document.getElementById('checks').innerHTML=checks.map(c=>`<li>${tick}<span>${c}</span></li>`).join('');
+  const checksMi=["Kāore e hiahiatia he tuku mai i tō rata", "Ngā pakeke me ngā tamariki e 2 tau te pakeke, neke atu", "Rārangi pātai tātari tuatahi, utu kore", "Whakamātautau mate pāwera hāngai, ina tika ā-haumanu", "Ngā utu mārama, pūataata"];
 
   const N='#023864',A='#04a6b3',S='#f0b01a';
   const ic={
@@ -361,7 +366,7 @@ footer .legal p{margin:0 0 6px}
     ['book','Book your appointment','If we can help, we\u2019ll send a link to book and pay online, with tips to prepare.'],
     ['plan','Assessment, testing and your plan','A personalised assessment, with skin prick testing on the day if appropriate. You leave with your results explained and a written plan.']
   ];
-  document.getElementById('steps').innerHTML=steps.map((s,i)=>`<div class="step"><svg viewBox="0 0 56 56" aria-hidden="true">${ic[s[0]]}</svg><b>Step ${i+1}</b><h3>${s[1]}</h3><p>${s[2]}</p></div>`).join('');
+  const stepsMi=[["Kōrero mai mō ōu tohumate", "Whakaotia tā mātou rārangi pātai ā-ipurangi, utu kore, mō ōu tohumate me tō hītori hauora."], ["Arotake ā-haumanu", "Ka arotakea e tō mātou rata whānau ō whakautu. Mēnā he ratonga kē e pai ake ana mōu, ka whakamōhio atu mātou."], ["Tāpuia tō wā", "Mēnā ka taea e mātou te āwhina, ka tukuna atu he hononga hei tāpui, hei utu ā-ipurangi, me ētahi kupu āwhina hei whakareri."], ["Aromatawai, whakamātautau me tō mahere", "He aromatawai e hāngai ana ki a koe, me te whakamātautau werohanga kiri i taua rā anō, ina tika. Ka wehe atu koe me te whakamāramatanga o ō hua, me tētahi mahere tuhituhi."]];
 
   const why=[
     ['GP-led care','Your assessment is led by a registered general practitioner, ensuring that your symptoms, medical history and test results are considered together.'],
@@ -370,7 +375,7 @@ footer .legal p{margin:0 0 6px}
     ['More than a test result','Understanding what your results mean is just as important as the testing itself. We provide practical advice and a personalised management plan.'],
     ['Accessible, local care','Access private allergy assessment in Tauranga without needing a referral from your usual GP.']
   ];
-  document.getElementById('whyList').innerHTML=why.map(w=>`<div><h3>${w[0]}</h3><p>${w[1]}</p></div>`).join('');
+  const whyMi=[["He tiaki e arahina ana e te rata whānau", "Ko tētahi rata whānau rēhita te kaiarahi o tō aromatawai, kia whakaarohia ngātahitia ōu tohumate, tō hītori hauora me ō hua whakamātautau."], ["He tapuhi mate pāwera mātanga", "He wheako tō tō mātou tapuhi mate pāwera ki te aromatawai mate pāwera, ki te whakamātautau werohanga kiri, ki te tautoko hoki i ngā tūroro me ngā whānau e noho ana me te mate pāwera."], ["He whakamātautau e hāngai ana ki a koe", "Ka kōwhiria ngā whakamātautau i runga i ōu ake tohumate me tō hītori haumanu, kaua ko tētahi rārangi whakamātautau noa."], ["Nui atu i te hua whakamātautau", "He mea nui te mārama ki te tikanga o ō hua, pērā anō i te whakamātautau tonu. Ka hoatu e mātou he tohutohu whaihua me tētahi mahere whakahaere e hāngai ana ki a koe."], ["He tiaki ā-rohe, ngāwari te whai", "Whiwhi aromatawai mate pāwera tūmataiti i Tauranga, kāore he take kia tukuna mai e tō rata whānau."]];
 
   const faq=[
     ['Do I need a referral from my GP?','No. You can request an appointment directly by completing our free online questionnaire. We also welcome referrals from healthcare professionals.'],
@@ -386,8 +391,25 @@ footer .legal p{margin:0 0 6px}
     ['Will my GP receive a copy of my results?','With your consent, we can provide your usual GP with a summary of your assessment, investigation results and management recommendations to support continuity of care.'],
     ['How long will my appointment take?','Appointment duration depends on the assessment and whether allergy testing is required. We will provide an expected appointment length when inviting you to book.']
   ];
-  document.getElementById('faqList').innerHTML=faq.map((f,i)=>`<details${i===0?' open':''}><summary>${f[0]}</summary><div><p>${f[1]}</p></div></details>`).join('');
+  const faqMi=[["Me tuku mai rānei e tōku rata whānau?", "Kāo. Ka taea e koe te tono tika mā te whakaoti i tā mātou rārangi pātai ā-ipurangi, utu kore. E manako ana hoki mātou ki ngā tukunga mai a ngā ngaio hauora."], ["Ka kite koutou i ngā tamariki?", "Āe. He aromatawai mate pāwera tā mātou mō ngā tamariki e 2 tau te pakeke, neke atu, me ngā pakeke. Me haere tahi tētahi matua, kaitiaki ā-ture rānei me te tamaiti ki tana wā."], ["He aha te whakamātautau werohanga kiri?", "Ka whakatakotoria he paku mōrea pāwera kua kōwhiria ki runga i te kiri, kātahi ka werohia māmā te kiri. Ka āwhina tēnei ki te kite mēnā he tairongo tō te tinana ki ētahi mōrea pāwera. Ko te tikanga, ka puta ngā hua i roto i te 15–20 meneti, ā, ka whakamāramatia i te taha o tō hītori haumanu."], ["Me whakamātautau te katoa?", "Kāo. Kāore i te tika, kāore rānei i te hiahiatia i ngā wā katoa te whakamātautau mate pāwera. Ka aromatawaitia e tō mātou rata whānau ōu tohumate me tō hītori hauora hei whakatau ko ēhea whakamātautau, mēnā he whakamātautau, ka whaihua."], ["Me mutu rānei taku tango antihistamine i mua i taku wā?", "Ka raweke ētahi antihistamine i te whakamātautau werohanga kiri. Mēnā ka whakamātautauria koe, ka hoatu e mātou he tohutohu motuhake i mua i tō wā. Kaua e mutu i ngā rongoā kua tohua ki a koe ki te kore he tohutohu tika."], ["Ka taea e koutou te whakamātautau i te kore e āhei ki ētahi kai (food intolerance)?", "Ka whakamahia te whakamātautau werohanga kiri ki te tirotiro i ētahi momo urupare mate pāwera. Kāore e whakatau i te kore e āhei ki te kai, ā, kāore mātou e tuku i te whakamātautau IgG mō te kore e āhei ki te kai."], ["Ka whiwhi au i aku hua i taua rā anō?", "Ko te tikanga, ka wātea ngā hua whakamātautau werohanga kiri i te wā o tō hui. Ka whakamārama tō mātou rata whānau i te tikanga o ngā hua, ā, ka hoatu tohutohu mō te whakahaere i ōu tohumate. I ētahi wā, ka hiahiatia ētahi atu whakamātautau."], ["Me pēhea mēnā me kite au i tētahi mātanga mate pāwera?", "Ko ētahi mate pāwera, me whakamātautau, me whakahaere hoki e te mātanga. Mēnā kāore i te tika tā mātou ratonga mōu, ka tohutohu mātou i ngā hipanga e whai ake ana, tērā pea ko te whakapā atu ki tō rata whānau, ki te rapu aromatawai mātanga rānei."], ["Kei te utua e te kāwanatanga te wā?", "He ratonga hauora tūmataiti a Bay Allergy. Tērā pea ka wātea ētahi whakamātautau mate pāwera mā ngā ara hauora tūmatanui, i runga anō i tō āhuatanga haumanu me tō āheinga."], ["Ka taea e au te kerēme mā taku inihua hauora?", "He rerekē te kapinga i ia kaiinihua, i ia kaupapa here. E tūtohu ana mātou kia whakapā atu koe ki tō kaiinihua i mua i te tāpui."], ["Ka whiwhi tōku rata whānau i tētahi kape o aku hua?", "Mā tō whakaae, ka taea e mātou te tuku ki tō rata whānau tētahi whakarāpopototanga o tō aromatawai, ō hua whakamātautau me ngā tūtohutanga whakahaere, hei tautoko i te tiaki haere tonu."], ["Ka hia te roa o taku wā?", "Ka whakawhirinaki te roa ki te aromatawai, ā, mēnā e hiahiatia ana te whakamātautau mate pāwera. Ka whakamōhiotia koe ki te roa e tūmanakohia ana ina tonoa koe kia tāpui."]];
 
+
+  const els=[...document.querySelectorAll('[data-mi]')];
+  els.forEach(e=>{e.dataset.en=e.innerHTML});
+  const render=L=>{
+    const mi=L==='mi';
+    document.documentElement.lang=mi?'mi':'en-NZ';
+    els.forEach(e=>{e.innerHTML=mi?e.dataset.mi:e.dataset.en});
+    document.getElementById('checks').innerHTML=(mi?checksMi:checks).map(c=>`<li>${tick}<span>${c}</span></li>`).join('');
+    document.getElementById('steps').innerHTML=steps.map((s,i)=>{const t=mi?stepsMi[i]:[s[1],s[2]];return `<div class="step"><svg viewBox="0 0 56 56" aria-hidden="true">${ic[s[0]]}</svg><b>${mi?'Hipanga':'Step'} ${i+1}</b><h3>${t[0]}</h3><p>${t[1]}</p></div>`}).join('');
+    document.getElementById('whyList').innerHTML=(mi?whyMi:why).map(w=>`<div><h3>${w[0]}</h3><p>${w[1]}</p></div>`).join('');
+    document.getElementById('faqList').innerHTML=(mi?faqMi:faq).map((f,i)=>`<details${i===0?' open':''}><summary>${f[0]}</summary><div><p>${f[1]}</p></div></details>`).join('');
+    document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===L));
+    document.getElementById('menuBtn').setAttribute('aria-label',mi?'Tahua':'Menu');
+  };
+  let L='en';try{L=localStorage.getItem('ba-lang')||'en'}catch(e){}
+  render(L);
+  document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>{L=b.dataset.l;try{localStorage.setItem('ba-lang',L)}catch(e){};render(L)}));
   const m=document.getElementById('menuBtn'),d=document.getElementById('drawer');
   m.addEventListener('click',()=>{const o=d.classList.toggle('open');m.setAttribute('aria-expanded',o)});
   d.addEventListener('click',e=>{if(e.target.tagName==='A'){d.classList.remove('open');m.setAttribute('aria-expanded','false')}});
