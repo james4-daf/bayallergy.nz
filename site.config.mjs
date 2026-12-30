@@ -9,7 +9,7 @@ export default {
 
   // The two numbers in the MailerLite embedded form code:
   // https://assets.mailerlite.com/jsonp/<accountId>/forms/<formId>/subscribe
-  // While either is blank, Save tells people it could not save and gives the clinic's email address.
+  // While either is blank, "Register your interest" opens an email to the clinic instead of the email box.
   mailerlite: { accountId: '', formId: '' },
 
   // Set to true once a fluent speaker has approved the te reo Māori text. It never shows before launch.

@@ -18,4 +18,6 @@ Text that differs is wrapped in `<!--before-->…<!--/before-->` or `<!--launche
 
 ## Collecting emails
 
-"Register your interest" posts to a MailerLite embedded form. Copy the account and form numbers from its embed code into `site.config.mjs`. Turn reCAPTCHA off on that form in MailerLite, or it will refuse sign-ups from this page.
+For now, "Register your interest" opens an email to hello@bayallergy.co.nz. Once a MailerLite form is connected, it opens an email box with a Save button instead, and Save adds the person to the MailerLite list.
+
+To connect it, copy the account and form numbers from its embed code into `site.config.mjs`. Turn reCAPTCHA off on that form in MailerLite, or it will refuse sign-ups from this page.
